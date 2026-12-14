@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="description" content="Re:IF — Alternatywne linie czasowe Re:Zero (Pride, Wrath, Sloth, Greed, Gluttony, Lust IF): rozbudowane opracowania oficjalnych ścieżek „Co by było, gdyby…”.">
+  <meta name="theme-color" content="#877ce8">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Re:IF">
+  <meta property="og:url" content="https://niekapi.github.io/Re-IF/">
+  <meta property="og:title" content="Re:IF — Alternatywne Ścieżki Re:Zero">
+  <meta property="og:description" content="Pride, Wrath, Sloth, Greed, Gluttony i Lust IF — odkryj, jak potoczyłaby się historia, gdyby Subaru podjął jedną inną decyzję.">
+  <meta property="og:image" content="https://niekapi.github.io/Re-IF/assets/img/bg2.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="736">
+  <meta property="og:image:height" content="414">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Re:IF — Alternatywne Ścieżki Re:Zero">
+  <meta name="twitter:description" content="Oficjalne alternatywne linie czasowe Tappeia Nagatsukiego z ochroną przed spoilerami z Sezonu 4.">
+  <meta name="twitter:image" content="https://niekapi.github.io/Re-IF/assets/img/bg2.jpg">
+  <title>Re:IF — Alternatywne Ścieżki Re:Zero</title>
+
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <noscript><style>.page-transition{display:none!important}</style></noscript>
+</head>
+<body class="scene-snow">
+  <!-- Cinematic center-split cross-page transition veil -->
+  <div class="page-transition is-entering" id="page-transition" aria-hidden="true">
+    <div class="page-transition-half page-transition-half--top"></div>
+    <div class="page-transition-half page-transition-half--bottom"></div>
+    <div class="page-transition-line"></div>
+    <div class="page-transition-mark">
+      <img src="assets/img/favicon.png" alt="" width="28" height="28" decoding="async">
+      <span class="page-transition-label" id="page-transition-label">IF</span>
+    </div>
+  </div>
+
+  <!-- Lightweight atmospheric backdrop (animated snow.mp4 + instant bg2.jpg fallback) -->
+  <div class="bg-stage" aria-hidden="true">
+    <div class="bg-image" id="bg-image"></div>
+    <video
+      class="bg-video"
+      id="bg-video"
+      autoplay
+      loop
+      muted
+      playsinline
+      preload="auto"
+      poster="assets/img/bg2.jpg"
+      aria-hidden="true"
+    >
+      <source src="assets/video/snow.mp4" type="video/mp4">
+    </video>
+    <div class="bg-vignette"></div>
+  </div>
+
+  <!-- Minimal top bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button
+        type="button"
+        class="nav-trigger"
+        id="nav-trigger"
+        aria-expanded="false"
+        aria-controls="side-drawer"
+        aria-label="Otwórz menu nawigacji"
+        title="Otwórz menu (Re:IF)"
+      >
+        <svg class="nav-trigger-bars" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <line x1="3" y1="7" x2="21" y2="7"/>
+          <line x1="3" y1="12" x2="17" y2="12"/>
+          <line x1="3" y1="17" x2="21" y2="17"/>
+        </svg>
+        <img src="assets/img/favicon.png" alt="Re:" class="topbar-icon" width="20" height="20" decoding="async">
+        <span class="mono-label topbar-brand">IF</span>
+        <span class="pulse-dot" id="global-status-dot" aria-hidden="true"></span>
+      </button>
+
+      <div class="topbar-controls">
+        <!-- Looped 5-track OST player -->
+        <div class="audio-bar" id="audio-bar" role="region" aria-label="Odtwarzacz muzyki Re:Zero">
+          <button type="button" class="audio-btn" id="audio-toggle" aria-label="Odtwórz lub wstrzymaj muzykę" title="Odtwórz / wstrzymaj muzykę (pętla 5 utworów)">
+            <svg class="icon-play" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <polygon points="6 4 20 12 6 20 6 4"/>
+            </svg>
+            <svg class="icon-pause" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <rect x="6" y="4" width="4" height="16"/>
+              <rect x="14" y="4" width="4" height="16"/>
+            </svg>
+          </button>
+
+          <button type="button" class="audio-track-btn" id="audio-track-btn" title="Kliknij, aby odtworzyć lub wstrzymać">
+            <span class="audio-track-name" id="audio-track-name">Memento</span>
+            <span class="audio-track-idx" id="audio-track-idx">1/5</span>
+          </button>
+
+          <button type="button" class="audio-btn audio-btn--next" id="audio-next" aria-label="Następny utwór" title="Następny utwór w pętli">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <polygon points="5 4 15 12 5 20 5 4"/>
+              <rect x="17" y="4" width="2.5" height="16"/>
+            </svg>
+          </button>
+
+          <input
+            type="range"
+            id="audio-volume"
+            class="audio-volume"
+            min="0"
+            max="100"
+            step="5"
+            value="35"
+            aria-label="Głośność muzyki"
+            title="Głośność muzyki"
+          >
+        </div>
+      </div>
+    </div>
+    <div
+      class="audio-progress-track"
+      id="audio-progress-track"
+      role="slider"
+      tabindex="0"
+      aria-label="Przewijanie muzyki"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="0"
+      title="Kliknij lub przeciągnij, aby przewinąć utwór"
+    >
+      <div class="audio-progress-rail" aria-hidden="true">
+        <div class="audio-progress-fill" id="audio-progress-fill"></div>
+      </div>
+      <div class="audio-progress-thumb" id="audio-progress-thumb" aria-hidden="true"></div>
+      <div class="audio-progress-tooltip" id="audio-progress-tooltip" aria-hidden="true">0:00 / 0:00</div>
+    </div>
+  </header>
+
+  <!-- Slide-out left navigation drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+  <aside class="side-drawer" id="side-drawer" aria-label="Menu stron Re:Zero" aria-hidden="true">
+    <div class="drawer-head">
+      <div class="drawer-brand">
+        <img src="assets/img/favicon.png" alt="Re:" class="topbar-icon" width="22" height="22" decoding="async">
+        <span class="mono-label topbar-brand">IF</span>
+      </div>
+      <button type="button" class="drawer-close" id="drawer-close" aria-label="Zamknij menu" title="Zamknij (Esc)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-section-label">NAWIGACJA</div>
+    <nav class="drawer-nav">
+      <a href="../main_site/index.html" class="drawer-link" id="nav-link-main" data-transition-label="COUNTER">
+        <span class="drawer-link-index">01</span>
+        <span class="drawer-link-body">
+          <span class="drawer-link-title">Odliczanie</span>
+          <span class="drawer-link-sub">Licznik dzienny, S1&ndash;S4 i symulator</span>
+        </span>
+      </a>
+
+      <a href="../sub_site_rankings/index.html" class="drawer-link" id="nav-link-rankings" data-transition-label="LIST">
+        <span class="drawer-link-index">02</span>
+        <span class="drawer-link-body">
+          <span class="drawer-link-title">Rankingi</span>
+          <span class="drawer-link-sub">Oceny odcinków, Tier Lista i postacie</span>
+        </span>
+      </a>
+
+      <a href="../sub_site_quiz/index.html" class="drawer-link" id="nav-link-quiz" data-transition-label="QUIZ">
+        <span class="drawer-link-index">03</span>
+        <span class="drawer-link-body">
+          <span class="drawer-link-title">Quiz</span>
+          <span class="drawer-link-sub">Pytania tekstowe: fabuła, cytaty i lore</span>
+        </span>
+      </a>
+
+      <a href="../sub_site_cut/index.html" class="drawer-link" id="nav-link-cut" data-transition-label="CUT">
+        <span class="drawer-link-index">04</span>
+        <span class="drawer-link-body">
+          <span class="drawer-link-title">Ucięty Content</span>
+          <span class="drawer-link-sub">Wycięte sceny i sekrety z Light Novel</span>
+        </span>
+      </a>
+
+      <a href="index.html" class="drawer-link is-current" id="nav-link-if" data-transition-label="IF" aria-current="page">
+        <span class="drawer-link-index">05</span>
+        <span class="drawer-link-body">
+          <span class="drawer-link-title">Ścieżki IF</span>
+          <span class="drawer-link-sub">Alternatywne linie czasowe grzechów</span>
+        </span>
+      </a>
+    </nav>
+
+    <div class="drawer-footer">
+      <span>RE:ZERO &middot; ZAKŁAD 2026</span>
+      <span>ESC, ABY ZAMKNĄĆ</span>
+    </div>
+  </aside>
+
+  <main class="page-main">
+    <!-- =====================================================================
+         VIEW 1: HUB MENU — WYBÓR ŚCIEŻKI IF
+         ===================================================================== -->
+    <div id="if-hub" class="if-hub">
+      <section class="hero-masthead" aria-label="Nagłówek Re:IF">
+        <div class="brand-lockup">
+          <img
+            src="assets/img/logo-if.png"
+            alt="Re:IF"
+            class="brand-logo"
+            width="640"
+            height="270"
+            decoding="async"
+          >
+        </div>
+        <div class="hero-divider" aria-hidden="true">
+          <span></span>
+          <i class="diamond"></i>
+          <span></span>
+        </div>
+        <p class="hero-subtitle">
+          <strong>ALTERNATYWNE LINIE CZASOWE</strong> &middot; CO BY BYŁO, GDYBY SUBARU WYBRAŁ INACZEJ?
+        </p>
+      </section>
+
+      <!-- Spoiler Guard & Intro Bar -->
+      <section class="panel-shell hub-bar" aria-label="Ochrona przed spoilerami IF">
+        <div class="hub-bar-info">
+          <span class="eyebrow">OFICJALNE „WHAT IF” TAPPEIA NAGATSUKIEGO &middot; WYBIERZ ŚCIEŻKĘ</span>
+          <p class="hub-bar-desc">
+            Kliknij wybraną kartę, aby otworzyć pełny opis danej linii czasowej na cały ekran. Ścieżka <strong>Gluttony IF</strong> zawiera ciężkie spoilery z <strong>Sezonu 4</strong> i domyślnie jest zablokowana.
+          </p>
+        </div>
+        <div class="hub-bar-controls">
+          <div class="pill-group" id="if-scope-group" role="group" aria-label="Zakres spoilerów">
+            <button type="button" class="pill-btn is-active" data-scope="2">Bez spoilerów S4 (5/6)</button>
+            <button type="button" class="pill-btn pill-btn--crimson" data-scope="4">Odblokuj wszystko (w tym Gluttony)</button>
+          </div>
+          <span class="hub-read-counter" id="hub-read-counter">Przeczytane: 0 / 6</span>
+        </div>
+      </section>
+
+      <!-- 6 Full-Art Sin Cards Menu -->
+      <section class="if-grid" id="if-grid" aria-label="Menu ścieżek IF">
+        <!-- Rendered by script.js -->
+      </section>
+    </div>
+
+    <!-- =====================================================================
+         VIEW 2: FULL-PAGE STORY READER (OTWIERA SIĘ NA CAŁĄ STRONĘ!)
+         ===================================================================== -->
+    <article id="if-reader" class="if-reader" hidden aria-label="Czytnik ścieżki IF">
+      <!-- Top Sticky Reader Navigation -->
+      <div class="reader-nav-bar">
+        <button type="button" class="btn-ghost" id="btn-reader-back">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+          <span>Powrót do wyboru IF</span>
+        </button>
+
+        <div class="reader-quick-tabs" id="reader-quick-tabs" role="navigation" aria-label="Szybka zmiana ścieżki IF">
+          <!-- Rendered by script.js -->
+        </div>
+      </div>
+
+      <!-- Dynamic Full-Page Content Container -->
+      <div id="if-reader-content" class="reader-content">
+        <!-- Rendered by script.js -->
+      </div>
+
+      <!-- Bottom Reader Controls -->
+      <div class="reader-footer-bar">
+        <button type="button" class="btn-ghost" id="btn-reader-prev">&larr; Poprzednia ścieżka</button>
+        <button type="button" class="btn-primary" id="btn-reader-mark-read">Oznacz jako przeczytaną</button>
+        <button type="button" class="btn-ghost" id="btn-reader-next">Następna ścieżka &rarr;</button>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-note">
+        Na podstawie oficjalnych opowiadań Prima Aprilis / IF autorstwa Tappeia Nagatsukiego &middot; Główna linia fabularna anime to ścieżka <strong>Envy (Zazdrości)</strong>.
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <audio id="bg-audio" preload="metadata"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
